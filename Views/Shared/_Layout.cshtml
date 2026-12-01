@@ -6,6 +6,13 @@
     <title>@ViewData["Title"] - Clasificador de Especialidades</title>
     <script>
         _host = '@Context.Request.PathBase';
+        (() => {
+            let theme = null;
+            try { theme = localStorage.getItem('theme'); } catch (e) { }
+            const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (!theme || theme === 'auto') theme = dark ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-bs-theme', theme);
+        })();
     </script>
     <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -22,6 +29,33 @@
                     <i class="bi bi-heart-pulse-fill px-2"></i>Clasificador de Especialidades Médicas
                 </a>
                 <div class="d-flex align-items-center gap-2">
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-dark dropdown-toggle d-flex align-items-center" id="bd-theme" type="button"
+                                data-bs-toggle="dropdown" aria-expanded="false" aria-label="Tema">
+                            <i class="bi bi-circle-half theme-icon-active"></i>
+                            <span class="ms-1" id="bd-theme-text">Tema</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme-text">
+                            <li>
+                                <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+                                    <i class="bi bi-sun-fill me-2 theme-icon" data-icon="bi-sun-fill"></i> Claro
+                                    <i class="bi bi-check2 ms-auto d-none theme-check"></i>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+                                    <i class="bi bi-moon-stars-fill me-2 theme-icon" data-icon="bi-moon-stars-fill"></i> Oscuro
+                                    <i class="bi bi-check2 ms-auto d-none theme-check"></i>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="auto" aria-pressed="false">
+                                    <i class="bi bi-circle-half me-2 theme-icon" data-icon="bi-circle-half"></i> Automático
+                                    <i class="bi bi-check2 ms-auto d-none theme-check"></i>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
                     <a class="btn btn-sm btn-dark" href="https://github.com/RafaelToRamos/clasificador-especialidades-web" target="_blank" rel="noopener">
                         <i class="bi bi-github"></i> GitHub
                     </a>
