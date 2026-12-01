@@ -1,0 +1,11 @@
+# Build
+bin/
+obj/
+*.user
+.vs/
+
+# Configuración local
+appsettings.Development.json
+appsettings.*.local.json
+*.pubxml
+*.pubxml.user

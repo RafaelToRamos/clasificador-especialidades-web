@@ -1,0 +1,177 @@
+/* site.css — estilos globales. El color de marca se cambia SOLO aquí (variables). */
+:root {
+    --brand: #f59e0b;           /* amber-500: acción principal, foco, encabezados de PDF */
+    --brand-light: #ffd6a7;     /* serie secundaria en gráficas */
+    --brand-dark: #b46100;
+    --brand-glow: #ffb866;
+    --navbar-gradient: linear-gradient(40deg, #ea580c, #fdba74);
+}
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+}
+
+/* ─── Navbar ─── */
+.navbar-brand-gradient {
+    background: var(--navbar-gradient);
+}
+
+li.nav-item, .navbar-brand, .navbar-text {
+    filter: drop-shadow(3px 2px 2px #555);
+}
+
+li.nav-item:hover, .navbar-brand:hover {
+    background-color: #fff3;
+}
+
+/* ─── Formularios: foco con color de marca ─── */
+.form-label {
+    margin-top: .5rem;
+    margin-bottom: .5rem;
+}
+
+.form-control, .form-select {
+    border-color: var(--brand);
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus,
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem var(--brand-glow), 0 0 0 0.25rem var(--brand-dark);
+    border-color: var(--brand);
+    outline: 0;
+    caret-color: var(--brand);
+}
+
+/* Grupo de btn-check usado como selector (departamentos, tipos, etc.) */
+.btn-selector .btn-check:checked + .btn {
+    color: #fff;
+    background-color: var(--brand);
+    border-color: var(--brand);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px var(--bs-body-bg) inset !important;
+    -webkit-text-fill-color: var(--bs-body-color) !important;
+}
+
+/* ─── TomSelect ─── */
+.ts-wrapper.focus .ts-control {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 0.1rem var(--brand-glow), 0 0 0 0.25rem var(--brand-dark);
+    outline: 0;
+}
+
+[data-bs-theme=dark] .ts-control, [data-bs-theme=dark] .ts-dropdown {
+    color: lightgray;
+}
+
+[data-bs-theme=dark] .ts-wrapper.multi > .ts-control > div.item {
+    background-color: #141414;
+    color: #b5b5b5;
+}
+
+/* ─── DataTables ─── */
+thead.table-dark {
+    background-color: #212529;
+    color: #f8f9fa;
+}
+
+[data-bs-theme=dark] thead.table-dark {
+    background-color: black;
+    color: #f8f9fa;
+}
+
+/* ─── SweetAlert2 ─── */
+[data-bs-theme=dark] .swal2-modal {
+    background-color: black;
+}
+
+body.swal2-shown > [aria-hidden='true'] {
+    transition: 0.1s filter;
+    filter: blur(3px);
+}
+
+@keyframes flashBg {
+    0%, 100% {
+        background: rgba(255, 193, 7, 0.3);
+    }
+
+    50% {
+        background: rgba(170, 19, 19, 0.7);
+    }
+}
+
+.swal-important-container.swal2-backdrop-show {
+    animation: flashBg 0.6s ease infinite !important;
+}
+
+/* ─── Paneles operativos: tarjetas de conteo ─── */
+.blink {
+    animation: blinker 0.6s step-start infinite;
+}
+
+@keyframes blinker {
+    50% {
+        background-color: red;
+    }
+}
+
+.btn h6 {
+    transition: font-size 0.2s ease;
+}
+
+.btn-check:checked + .btn h6 {
+    font-size: 1.4rem;
+}
+
+/* Barras de probabilidad */
+.prob-row {
+    display: grid;
+    grid-template-columns: minmax(10rem, 16rem) 1fr 4rem;
+    gap: .75rem;
+    align-items: center;
+    margin-bottom: .4rem;
+}
+
+.prob-row .progress {
+    height: 1rem;
+}
+
+.prob-row .progress-bar {
+    background-color: var(--brand);
+}
+
+.prob-row.top .progress-bar {
+    background-color: var(--brand-dark);
+}
+
+.prob-value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 576px) {
+    .prob-row {
+        grid-template-columns: 1fr 3.5rem;
+    }
+
+    .prob-row .progress {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}

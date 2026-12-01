@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Clasificador de Especialidades</title>
+    <script>
+        _host = '@Context.Request.PathBase';
+    </script>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/colors.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/sweetalert2/sweetalert2.min.css" />
+    @await RenderSectionAsync("HeadContent", required: false)
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-light border-bottom box-shadow mb-3 navbar-brand-gradient">
+            <div class="container-fluid">
+                <a class="navbar-brand text-dark" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-heart-pulse-fill px-2"></i>Clasificador de Especialidades Médicas
+                </a>
+                <div class="d-flex align-items-center gap-2">
+                    <a class="btn btn-sm btn-dark" href="https://github.com/RafaelToRamos/clasificador-especialidades-web" target="_blank" rel="noopener">
+                        <i class="bi bi-github"></i> GitHub
+                    </a>
+                    <a class="btn btn-sm btn-dark" href="https://huggingface.co/rafaelTovvv/iaProyecto" target="_blank" rel="noopener">
+                        🤗 Hugging Face
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container small py-2">
+            &copy; @DateTime.Now.Year - Proyecto Final IA II · Herramienta académica: no sustituye el criterio ni el diagnóstico de un profesional de la salud.
+        </div>
+    </footer>
+    <script src="~/lib/sweetalert2/sweetalert2.all.min.js"></script>
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

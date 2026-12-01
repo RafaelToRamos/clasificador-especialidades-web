@@ -1,0 +1,104 @@
+@{
+    ViewData["Title"] = "Clasificar caso";
+}
+@Html.AntiForgeryToken()
+
+<div class="row g-4">
+    <div class="col-12 col-lg-6">
+        <h4><i class="bi bi-clipboard2-pulse"></i> Caso clínico</h4>
+        <p class="text-muted small mb-2">Escribe tu caso</p>
+        <textarea id="clinicalCase" class="form-control" rows="10" maxlength="6000"></textarea>
+        <div class="d-flex justify-content-end mt-2">
+            <div>
+                <button type="button" class="btn btn-outline-secondary" onclick="clearCase()">
+                    <i class="bi bi-eraser"></i> Limpiar
+                </button>
+                <button type="button" id="btnClassify" class="btn amber-500" onclick="classifyCase()">
+                    <i class="bi bi-play-fill"></i> Sugerir especialidad
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+        <h4><i class="bi bi-bar-chart-fill"></i> Resultado</h4>
+        <div id="resultEmpty" class="text-muted border rounded p-4 text-center">
+            Aquí aparecerá la especialidad sugerida y la probabilidad de cada una.
+        </div>
+        <div id="resultBox" class="d-none">
+            <div class="border rounded p-3 mb-3">
+                <div class="text-muted small">Especialidad sugerida</div>
+                <div class="fs-3 fw-bold" id="resultSpecialty">—</div>
+                <div class="text-muted" id="resultProbability">—</div>
+            </div>
+            <div id="probabilityList"></div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        // 1) estado de la página
+        let isClassifying = false;
+
+        // 2) acciones
+        async function classifyCase() {
+            if (isClassifying) return;
+
+            const clinicalCase = document.getElementById('clinicalCase').value.trim();
+            if (clinicalCase === '') {
+                toastMixin.fire({ icon: 'error', title: 'Escribe un caso clínico.' });
+                return;
+            }
+
+            setLoading(true);
+            const data = await GetData({ path: '/Home/ClassifyCase', data: { clinicalCase } });
+            setLoading(false);
+
+            if (data == null) return;
+            if (data.icon) { _Swal.fire({ ...data, showCancelButton: false }); return; }
+
+            renderResult(data);
+        }
+
+        function clearCase() {
+            document.getElementById('clinicalCase').value = '';
+            document.getElementById('resultBox').classList.add('d-none');
+            document.getElementById('resultEmpty').classList.remove('d-none');
+        }
+
+        // 3) render
+        function renderResult(data) {
+            document.getElementById('resultSpecialty').textContent = data.specialty ?? '—';
+            document.getElementById('resultProbability').textContent =
+                data.probability != null ? `Probabilidad: ${formatPercent(data.probability)}` : '—';
+
+            const rows = (data.probabilities ?? []).map((p, i) => `
+                <div class="prob-row ${i === 0 ? 'top fw-semibold' : ''}">
+                    <span>${escapeHtml(p.specialty)}</span>
+                    <div class="progress" role="progressbar" aria-valuenow="${(p.probability * 100).toFixed(1)}" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-bar" style="width: ${(p.probability * 100).toFixed(1)}%"></div>
+                    </div>
+                    <span class="prob-value">${formatPercent(p.probability)}</span>
+                </div>`).join('');
+
+            document.getElementById('probabilityList').innerHTML = rows;
+            document.getElementById('resultEmpty').classList.add('d-none');
+            document.getElementById('resultBox').classList.remove('d-none');
+        }
+
+        function setLoading(loading) {
+            isClassifying = loading;
+            const btn = document.getElementById('btnClassify');
+            btn.disabled = loading;
+            btn.innerHTML = loading
+                ? '<span class="spinner-border spinner-border-sm"></span> Analizando…'
+                : '<i class="bi bi-play-fill"></i> Sugerir especialidad';
+        }
+
+        function formatPercent(value) {
+            return `${(value * 100).toFixed(1)}%`;
+        }
+
+    </script>
+}
